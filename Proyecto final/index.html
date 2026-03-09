@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Determinantes - Álgebra Lineal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔢 Calculadora de Determinantes</h1>
+            <p class="subtitle">Calcula y multiplica determinantes de matrices 3×3</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Sección de matrices -->
+            <section class="matrices-section">
+                <div class="controls-header">
+                    <div>
+                        <h2>Ingrese sus Matrices</h2>
+                        <div class="size-selector">
+                            <label for="matrix-size">Tamaño de matriz:</label>
+                            <select id="matrix-size" onchange="cambiarTamañoMatriz()">
+                                <option value="2">2×2</option>
+                                <option value="3" selected>3×3</option>
+                                <option value="4">4×4</option>
+                                <option value="5">5×5</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-add" onclick="agregarMatriz()">+ Agregar Matriz</button>
+                        <button class="btn btn-clear" onclick="limpiarTodo()">🗑️ Limpiar Todo</button>
+                    </div>
+                </div>
+
+                <div id="matrices-container" class="matrices-container">
+                    <!-- Las matrices se agregarán aquí dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Sección de resultados -->
+            <section class="results-section">
+                <div class="results-card">
+                    <h2>Resultados</h2>
+                    <div class="results-content">
+                        <div id="determinantes-list" class="determinantes-list">
+                            <p class="placeholder">Los determinantes aparecerán aquí</p>
+                        </div>
+
+                        <div class="resultado-final">
+                            <div class="resultado-box">
+                                <label>Multiplicación de Determinantes:</label>
+                                <div class="resultado-valor" id="resultado-multiplicacion">
+                                    <span class="placeholder-text">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Proyecto de Álgebra Lineal | Determinantes de Matrices 3×3</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

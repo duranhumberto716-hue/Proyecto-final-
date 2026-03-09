@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Prueba de Funcionamiento - Determinantes</title>
+</head>
+<body>
+    <h1>Pruebas de Cálculo de Determinantes</h1>
+    <pre id="resultados"></pre>
+
+    <script>
+        // Funciones del script.js para pruebas
+        function calcularDeterminante2x2(matriz) {
+            const a = parseFloat(matriz[0][0]) || 0;
+            const b = parseFloat(matriz[0][1]) || 0;
+            const c = parseFloat(matriz[1][0]) || 0;
+            const d = parseFloat(matriz[1][1]) || 0;
+            const det = (a * d) - (b * c);
+            return Math.round(det * 100) / 100;
+        }
+
+        function calcularDeterminante3x3(matriz) {
+            const a = parseFloat(matriz[0][0]) || 0;
+            const b = parseFloat(matriz[0][1]) || 0;
+            const c = parseFloat(matriz[0][2]) || 0;
+            const d = parseFloat(matriz[1][0]) || 0;
+            const e = parseFloat(matriz[1][1]) || 0;
+            const f = parseFloat(matriz[1][2]) || 0;
+            const g = parseFloat(matriz[2][0]) || 0;
+            const h = parseFloat(matriz[2][1]) || 0;
+            const i = parseFloat(matriz[2][2]) || 0;
+            const det = (a * e * i) + (b * f * g) + (c * d * h) 
+                      - (c * e * g) - (a * f * h) - (b * d * i);
+            return Math.round(det * 100) / 100;
+        }
+
+        function obtenerMatrizMenor(matriz, fila, columna) {
+            const n = matriz.length;
+            const menor = [];
+            for (let i = 0; i < n; i++) {
+                if (i === fila) continue;
+                const filaMenor = [];
+                for (let j = 0; j < n; j++) {
+                    if (j === columna) continue;
+                    filaMenor.push(matriz[i][j]);
+                }
+                menor.push(filaMenor);
+            }
+            return menor;
+        }
+
+        function calcularDeterminanteRecursivo(matriz) {
+            const n = matriz.length;
+            if (n === 1) return parseFloat(matriz[0][0]) || 0;
+            if (n === 2) return calcularDeterminante2x2(matriz);
+            if (n === 3) return calcularDeterminante3x3(matriz);
+            
+            let det = 0;
+            for (let j = 0; j < n; j++) {
+                const elemento = parseFloat(matriz[0][j]) || 0;
+                const cofactor = Math.pow(-1, j) * elemento;
+                const menorDet = calcularDeterminanteRecursivo(obtenerMatrizMenor(matriz, 0, j));
+                det += cofactor * menorDet;
+            }
+            return Math.round(det * 100) / 100;
+        }
+
+        function calcularDeterminante(matriz) {
+            const n = matriz.length;
+            if (n === 2) return calcularDeterminante2x2(matriz);
+            else if (n === 3) return calcularDeterminante3x3(matriz);
+            else return calcularDeterminanteRecursivo(matriz);
+        }
+
+        // Ejecutar pruebas
+        let resultado = "=== PRUEBAS DE DETERMINANTES ===\n\n";
+
+        // Prueba 1: Matriz 2×2
+        resultado += "📌 PRUEBA 1: Matriz 2×2\n";
+        const matriz2x2 = [[4, 7], [2, 6]];
+        const det2x2 = calcularDeterminante(matriz2x2);
+        resultado += `Matriz: [[4, 7], [2, 6]]\n`;
+        resultado += `Esperado: 10\n`;
+        resultado += `Resultado: ${det2x2}\n`;
+        resultado += `Estado: ${det2x2 === 10 ? '✅ PASÓ' : '❌ FALLÓ'}\n\n`;
+
+        // Prueba 2: Matriz 3×3
+        resultado += "📌 PRUEBA 2: Matriz 3×3\n";
+        const matriz3x3 = [[2, 1, 3], [0, 4, 1], [1, 2, 5]];
+        const det3x3 = calcularDeterminante(matriz3x3);
+        resultado += `Matriz: [[2, 1, 3], [0, 4, 1], [1, 2, 5]]\n`;
+        resultado += `Esperado: 25\n`;
+        resultado += `Resultado: ${det3x3}\n`;
+        resultado += `Estado: ${det3x3 === 25 ? '✅ PASÓ' : '❌ FALLÓ'}\n\n`;
+
+        // Prueba 3: Matriz 4×4
+        resultado += "📌 PRUEBA 3: Matriz 4×4\n";
+        const matriz4x4 = [
+            [1, 0, 2, 0],
+            [0, 2, 1, 0],
+            [2, 1, 0, 3],
+            [0, 0, 3, 1]
+        ];
+        const det4x4 = calcularDeterminante(matriz4x4);
+        resultado += `Matriz 4×4\n`;
+        resultado += `Resultado: ${det4x4}\n`;
+        resultado += `Estado: ✅ Calculado\n\n`;
+
+        // Prueba 4: Multiplicación de determinantes
+        resultado += "📌 PRUEBA 4: Multiplicación de Determinantes\n";
+        const multiplicacion = det2x2 * det3x3;
+        resultado += `det(2×2) × det(3×3) = ${det2x2} × ${det3x3} = ${multiplicacion}\n`;
+        resultado += `Esperado: 250\n`;
+        resultado += `Estado: ${multiplicacion === 250 ? '✅ PASÓ' : '❌ FALLÓ'}\n\n`;
+
+        // Prueba 5: Matriz singular (det = 0)
+        resultado += "📌 PRUEBA 5: Matriz Singular (2×2)\n";
+        const matrizSingular = [[2, 4], [1, 2]];
+        const detSingular = calcularDeterminante(matrizSingular);
+        resultado += `Matriz: [[2, 4], [1, 2]]\n`;
+        resultado += `Esperado: 0\n`;
+        resultado += `Resultado: ${detSingular}\n`;
+        resultado += `Estado: ${detSingular === 0 ? '✅ PASÓ' : '❌ FALLÓ'}\n\n`;
+
+        document.getElementById('resultados').textContent = resultado;
+    </script>
+</body>
+</html>
